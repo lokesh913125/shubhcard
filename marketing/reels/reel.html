@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>ShubhCard Reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@500;700;800&family=Noto+Sans+Gujarati:wght@700&family=Noto+Sans+Bengali:wght@700&family=Noto+Sans+Gurmukhi:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 540px; height: 960px; overflow: hidden;
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; color: #fff; }
+  #stage > * { position: absolute; }
+  .bg, .bg-grad { inset: 0; position: absolute; }
+  .bg-mandala { position: absolute; left: 50%; top: 42%; opacity: .10; }
+  .spark { position: absolute; border-radius: 50%; background: #ffd77a; box-shadow: 0 0 8px 2px rgba(255, 200, 90, .7); }
+
+  .phone { left: 50%; top: 50%; width: 290px; height: 590px; border-radius: 42px; background: #111;
+    padding: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 2px #333 inset, 0 0 0 1px #555; }
+  .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 33px; overflow: hidden; background: #f6f1ea; }
+  .phone-img { position: absolute; left: 0; top: 0; width: 100%; }
+  .phone-notch { position: absolute; left: 50%; top: 16px; width: 70px; height: 18px; margin-left: -35px; border-radius: 12px; background: #111; }
+
+  .cap { left: 50%; width: 500px; text-align: center; font-weight: 800; line-height: 1.22;
+    text-shadow: 0 4px 18px rgba(0,0,0,.45); font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+  .cap .w { display: inline-block; will-change: transform; }
+  .cap.big { font-size: 46px; }
+  .cap.mid { font-size: 34px; }
+  .cap.small { font-size: 24px; font-weight: 700; }
+  .gold { color: #ffd166; }
+  .pill { display: inline-block; background: #ffd166; color: #7c1428; padding: 2px 14px; border-radius: 12px; }
+  .strike { position: relative; }
+  .strike::after { content: ''; position: absolute; left: -4px; right: -4px; top: 52%; height: 5px; background: #ff3b3b; border-radius: 3px; transform: rotate(-6deg); }
+
+  .tap { width: 54px; height: 54px; border-radius: 50%; border: 4px solid #fff; background: rgba(255,255,255,.35);
+    box-shadow: 0 0 0 6px rgba(255,209,102,.5); z-index: 50; }
+
+  .card3d { width: 250px; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.5); background: #fff; }
+  .card3d img { width: 100%; display: block; }
+  .tag { padding: 8px 20px; border-radius: 30px; background: #fff; color: #7c1428; font-weight: 700; font-size: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3); white-space: nowrap; }
+  .chip { padding: 10px 20px; border-radius: 30px; background: rgba(255,255,255,.95); color: #222; font-weight: 700; font-size: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3); white-space: nowrap; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+  .feat { left: 40px; width: 460px; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 20px;
+    background: rgba(255,255,255,.96); color: #3a0b15; font-weight: 700; font-size: 25px; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+  .feat .ic { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-size: 32px; background: #fdeee0; flex: none; }
+  .feat small { display: block; font-size: 16px; font-weight: 500; color: #7a5a60; }
+  .tile { width: 112px; height: 112px; border-radius: 26px; background: #fff; display: grid; place-items: center; text-align: center;
+    box-shadow: 0 14px 34px rgba(0,0,0,.35); color: #3a0b15; font-weight: 700; font-size: 14px; line-height: 1.1; padding-top: 8px; }
+  .tile .e { font-size: 46px; line-height: 1; }
+
+  .end { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: radial-gradient(120% 80% at 50% 35%, #b3243f 0%, #7c1428 55%, #3d0712 100%); z-index: 80; }
+  .end > * { position: relative; }
+  .end-glow { position: absolute !important; left: 50%; top: 33%; width: 520px; height: 520px; border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(255,209,102,.0), rgba(255,209,102,.35), rgba(255,209,102,0), rgba(255,209,102,.35), rgba(255,209,102,0)); filter: blur(18px); }
+  .end-logo { width: 170px; height: 170px; border-radius: 40px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .end-name { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 700; margin-top: 8px; }
+  .end-name span { color: #ffd166; }
+  .end-line { font-size: 27px; font-weight: 700; text-align: center; padding: 0 30px; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+  .end-url { margin-top: 10px; font-size: 27px; font-weight: 800; background: #fff; color: #7c1428; padding: 12px 26px; border-radius: 40px; }
+  .end-badges { display: flex; gap: 10px; }
+  .end-badges b { font-size: 17px; padding: 6px 14px; border: 2px solid #ffd166; color: #ffd166; border-radius: 20px; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+  .end-btn { margin-top: 26px; font-size: 26px; font-weight: 800; padding: 16px 34px; border-radius: 40px; background: linear-gradient(90deg, #ffd166, #f4a93b); color: #5a0d1c;
+    font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; box-shadow: 0 12px 40px rgba(255,190,80,.45); }
+
+  .flash { inset: 0; background: #fff; z-index: 90; }
+  .brand { left: 22px; top: 22px; display: flex; align-items: center; gap: 8px; font-family: 'Playfair Display', serif; font-size: 22px; z-index: 70; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .brand span { color: #ffd166; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="engine.js"></script>
+<script>
+  const n = new URLSearchParams(location.search).get('r') || '1';
+  const s = document.createElement('script');
+  s.src = 'r' + n + '.js';
+  s.onload = () => {
+    // Wait for fonts and images, then tell the renderer we're ready.
+    const imgs = [...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }));
+    Promise.all([document.fonts.ready, ...imgs]).then(() => { window.seek(0); window.READY = true; });
+    // Preview mode in a browser: play in real time.
+    if (!navigator.webdriver) { const t0 = performance.now(); (function loop() { window.seek(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); })(); }
+  };
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
